@@ -39,6 +39,13 @@ tr[data-row]{cursor:pointer}tr[data-row]:hover{background:var(--bg)}
 tr.sh td{background:var(--bg);font-weight:600}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);overflow:auto;padding:16px;z-index:20}
 #modal .box{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.grp{margin:22px 0 4px;padding:8px 12px;background:var(--ac);color:var(--bg);border-radius:6px;font-weight:700}
+tr.gh td{background:var(--ac);color:var(--bg);font-weight:700}
+.sc button.on[data-v="0"]{background:#7c3f00;border-color:#7c3f00;color:#fff}
+.sc button.on[data-v="1"],.sc button.on[data-v="2"]{background:#dc2626;border-color:#dc2626;color:#fff}
+.sc button.on[data-v="3"]{background:#f59e0b;border-color:#f59e0b;color:#1b1f24}
+.sc button.on[data-v="4"]{background:#22a06b;border-color:#22a06b;color:#fff}
+.sc button.on[data-v="5"]{background:#0f7b4f;border-color:#0f7b4f;color:#fff}
 @media print{.w{display:none!important}#modal{position:static;background:none;padding:0}#modal .box{border:0}.noprint{display:none!important}}
 </style></head><body>
 <div class="w">
@@ -123,7 +130,7 @@ async function load(){
 }
 function build(){
   cands=rows.flatMap((r,i)=>(rp[i]||[]).map(p=>({i,r,name:(r[ci.n]||"").trim(),pos:p,ts:pdt(r[ci.t])}))).filter(c=>c.name&&c.pos);
-  ivs=hist.map((h,i)=>({h,i,name:(h[1]||"").trim(),pos:(h[2]||"").trim(),dt:pdt(h[4]||h[0]),pct:parseInt(h[9])||0,total:h[7],max:h[8],dec:h[11]||"",by:h[3]||"",mins:h[6]||"",notes:h[12]||"",raw:h[13]||""}));
+  ivs=hist.map((h,i)=>({h,i,name:(h[1]||"").trim(),pos:(h[2]||"").trim(),dt:pdt(h[4]||h[0]),pct:parseInt(h[9])||0,total:h[7],max:h[8],dec:h[11]||"",by:h[3]||"",mins:h[6]||"",notes:h[12]||"",raw:h[13]||"",overall:h[14]?parseInt(h[14]):null,totalQ:+h[15]||0,cm:h[21]?{t:h[17],n:h[18],c:h[19],all:h[20],pct:h[21]}:null,ps:h[26]?{t:h[22],n:h[23],c:h[24],all:h[25],pct:h[26]}:null}));
   const last={};ivs.forEach(v=>{const k=keyOf(v.name,v.pos);if(!last[k]||(v.dt||0)>(last[k].dt||0))last[k]=v});
   cands.forEach(c=>c.iv=last[keyOf(c.name,c.pos)]||null);
 }
@@ -170,8 +177,9 @@ function filteredDone(){
 function renderDone(){
   doneList=filteredDone();
   const avg=doneList.length?Math.round(doneList.reduce((a,v)=>a+v.pct,0)/doneList.length):0;
-  $("done-sum").textContent=`Showing ${doneList.length} of ${ivs.length} interview(s)${doneList.length?`, average score ${avg}%`:""}. Click a row to see every question mark.`;
-  $("done-list").innerHTML=doneList.length?`<table><tr><th>Date</th><th>Candidate</th><th>Position</th><th>Interviewer</th><th>Score</th><th>%</th><th>Decision</th></tr>${doneList.map((v,i)=>`<tr data-row="${i}"><td>${fmtD(v.dt)}<div class="mu">${fmtT(v.dt)}</div></td><td><b>${esc(v.name)}</b></td><td>${esc(v.pos)}</td><td>${esc(v.by)}</td><td>${esc(v.total)}/${esc(v.max)}</td><td class="${pctCls(v.pct)}"><b>${v.pct}%</b></td><td>${tag(v.dec)}</td></tr>`).join("")}</table>`:'<span class="mu">No completed interviews for these filters.</span>';
+  $("done-sum").textContent=`Showing ${doneList.length} of ${ivs.length} interview(s)${doneList.length?`, average overall asked result ${avg}%`:""}. Click a row to see every question mark.`;
+  const cell=(x)=>x?`<b class="${pctCls(parseInt(x.pct))}">${esc(x.pct)}</b><div class="mu">${esc(x.t)} · ${esc(x.n)}/${esc(x.c)} asked</div>`:'<span class="mu">-</span>';
+  $("done-list").innerHTML=doneList.length?`<table><tr><th>Date</th><th>Candidate</th><th>Position</th><th>Interviewer</th><th>Common (A–D)</th><th>Position-wise</th><th>Overall</th><th>Decision</th></tr>${doneList.map((v,i)=>`<tr data-row="${i}"><td>${fmtD(v.dt)}<div class="mu">${fmtT(v.dt)}</div></td><td><b>${esc(v.name)}</b></td><td>${esc(v.pos)}</td><td>${esc(v.by)}</td><td>${cell(v.cm)}</td><td>${cell(v.ps)}</td><td><b class="${pctCls(v.pct)}">${v.pct}%</b><div class="mu">${esc(v.total)} · ${esc(v.h[10]||"")}${v.totalQ?"/"+v.totalQ:""} asked</div></td><td>${tag(v.dec)}</td></tr>`).join("")}</table>`:'<span class="mu">No completed interviews for these filters.</span>';
 }
 async function questionsFor(pos){
   if(QC[pos])return QC[pos];
@@ -185,15 +193,19 @@ async function openDetail(i){
   const cand=cands.find(c=>keyOf(c.name,c.pos)===keyOf(v.name,v.pos));
   const val=(q,n)=>sc[q.id]!==undefined?sc[q.id]:sc["q"+(n+1)];
   const secT={};qs.forEach((q,n)=>{const s=val(q,n);if(s!==undefined){(secT[q.section]=secT[q.section]||{t:0,m:0}).t+=s;secT[q.section].m+=q.max}});
-  let sec="",trs="";
-  qs.forEach((q,n)=>{if(q.section!==sec){sec=q.section;const st=secT[sec];trs+=`<tr class="sh"><td colspan="3">${esc(sec)}<span style="float:right" class="mu">${st?st.t+" / "+st.m:"not asked"}</span></td></tr>`}
+  let sec="",grp="",trs="";
+  qs.forEach((q,n)=>{
+    if(q.group!==grp){grp=q.group;trs+=`<tr class="gh"><td colspan="3">${grp==="common"?"Common questions (A–D)":"Position-wise questions: "+esc(v.pos)}</td></tr>`}
+    if(q.section!==sec){sec=q.section;const st=secT[sec];trs+=`<tr class="sh"><td colspan="3">${esc(sec)}<span style="float:right" class="mu">${st?st.t+" / "+st.m:"not asked"}</span></td></tr>`}
     const s=val(q,n);
-    trs+=`<tr><td class="qid">${esc(q.qid)}</td><td style="white-space:pre-line">${esc(q.text)}</td><td style="white-space:nowrap">${s===undefined?'<span class="mu">Not asked</span>':`<b>${s}</b> / ${q.max} <span class="barw"><span class="bar2" style="width:${Math.min(100,s/q.max*100)}%"></span></span>`}`+"</td></tr>"});
+    trs+=`<tr><td class="qid">${esc(q.qid)}</td><td style="white-space:pre-line">${esc(q.text)}</td><td style="white-space:nowrap">${s===undefined?'<span class="mu">Not asked</span>':`<b>${s}</b> / ${q.max} ${s===0?'<span class="mu">not answered</span>':`<span class="barw"><span class="bar2" style="width:${Math.min(100,s/q.max*100)}%"></span></span>`}`}`+"</td></tr>"});
   if(!qs.length)trs=Object.entries(sc).map(([k,s])=>`<tr><td class="qid">${esc(k)}</td><td class="mu">Question text unavailable</td><td><b>${esc(s)}</b></td></tr>`).join("");
-  const asked=Object.keys(sc).length;
+  const get=(q,n)=>val(q,n);
+  const a=calc(qs,get),c=calc(qs,get,"common"),p=calc(qs,get,"position");
+  const res=qs.length?resTable(c,p,a,v.pos):`<div class="mu">Total ${esc(v.total)} · ${v.pct}% of asked</div>`;
   $("mbox").innerHTML=`<div class="bar noprint"><button id="mclose">Close</button><button id="mprint">Print / Save as PDF</button></div>
-  <h2 style="margin-top:10px">${esc(v.name)} <span class="mu">${esc(v.pos)}</span></h2>
-  <div class="bar"><div><div class="big ${pctCls(v.pct)}">${esc(v.total)} / ${esc(v.max)}</div><div class="mu">${v.pct}% on ${asked} question(s) asked${v.mins?" · "+esc(v.mins)+" min":""}</div></div><div>${tag(v.dec)}<div class="mu" style="margin-top:4px">${fmtD(v.dt)} ${fmtT(v.dt)}${v.by?" · by "+esc(v.by):""}</div></div></div>
+  <div class="bar" style="margin-top:10px"><h2 style="margin:0">${esc(v.name)} <span class="mu">${esc(v.pos)}</span></h2><div>${tag(v.dec)}<div class="mu" style="margin-top:4px">${fmtD(v.dt)} ${fmtT(v.dt)}${v.by?" · by "+esc(v.by):""}${v.mins?" · "+esc(v.mins)+" min":""}</div></div></div>
+  <div style="margin:10px 0">${res}</div>
   ${v.notes?`<div class="c"><h3>Interviewer notes</h3><div style="white-space:pre-line">${esc(v.notes)}</div></div>`:""}
   ${cand?`<div class="c"><h3>Candidate form details</h3><div class="kv">${H.map((h,k)=>cand.r[k]?`<div><b>${esc(h)}</b>${esc(cand.r[k])}</div>`:"").join("")}</div></div>`:""}
   <h3 style="margin-top:14px">Question-wise marks</h3><div class="sx"><table><tr><th>QID</th><th>Question</th><th>Marks</th></tr>${trs}</table></div>`;
@@ -202,8 +214,8 @@ async function openDetail(i){
 /* ---------- CSV ---------- */
 $("csv").onclick=()=>{
   const q=x=>`"${String(x??"").replace(/"/g,'""')}"`;
-  const lines=[["Date","Candidate","Position","Interviewer","Total","Max","Percent","Decision","Notes"].map(q).join(",")]
-    .concat(doneList.map(v=>[v.dt?fmtD(v.dt)+" "+fmtT(v.dt):"",v.name,v.pos,v.by,v.total,v.max,v.pct+"%",v.dec,v.notes].map(q).join(",")));
+  const lines=[["Date","Candidate","Position","Interviewer","Common total","Common asked result","Position-wise total","Position-wise asked result","Overall total","Overall asked result","Overall % of all questions","Decision","Notes"].map(q).join(",")]
+    .concat(doneList.map(v=>[v.dt?fmtD(v.dt)+" "+fmtT(v.dt):"",v.name,v.pos,v.by,v.cm?v.cm.t:"",v.cm?v.cm.pct:"",v.ps?v.ps.t:"",v.ps?v.ps.pct:"",v.total,v.pct+"%",v.overall===null||isNaN(v.overall)?"":v.overall+"%",v.dec,v.notes].map(q).join(",")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}));a.download="interviews.csv";a.click()};
 
 /* ---------- Interview flow ---------- */
@@ -223,28 +235,43 @@ async function pick(){
     Q=q.questions;QC[cur.pos]=Q;cur.tab=q.tab;renderQs()}catch(e){$("qs").innerHTML=`<div class="c bad">${esc(e.message)}</div>`}
 }
 function renderQs(){
-  let sec="",h="";
-  Q.forEach(q=>{if(q.section!==sec){sec=q.section;h+=`<div class="sec">${esc(sec)}</div>`}
-    h+=`<div class="q"><div class="t">${q.qid?`<span class="qid">${esc(q.qid)}</span> `:""}${esc(q.text)}</div><div class="sc" data-id="${esc(q.id)}">${Array.from({length:q.max+1},(_,n)=>`<button data-v="${n}">${n}</button>`).join("")}<button class="sk on" data-v="">Not asked</button></div></div>`});
+  let sec="",grp="",h="";
+  Q.forEach(q=>{
+    if(q.group!==grp){grp=q.group;h+=`<div class="grp">${grp==="common"?"Common questions (A–D): same for every position":"Position-wise questions: "+esc(cur.pos)}</div>`}
+    if(q.section!==sec){sec=q.section;h+=`<div class="sec">${esc(sec)}</div>`}
+    h+=`<div class="q"><div class="t">${q.qid?`<span class="qid">${esc(q.qid)}</span> `:""}${esc(q.text)}</div><div class="sc" data-id="${esc(q.id)}">${Array.from({length:q.max+1},(_,n)=>`<button data-v="${n}"${n===0?' title="Asked, not answered"':""}>${n}</button>`).join("")}<button class="sk on" data-v="">Not asked</button></div></div>`});
   $("qs").innerHTML=`<div class="c sticky"><div class="bar"><div><b>Interview: ${esc(cur.name)}</b><div class="mu">${esc(cur.pos)}, ${Q.length} questions from tab “${esc(cur.tab)}”</div></div>
-  <div><span id="clk" class="mu">Not started</span> <button class="p" id="st">Start interview</button></div></div></div>
-  <div class="c">${h}<div style="margin-top:14px"><label>Interviewer notes (++ strengths, -- weaknesses)</label><textarea id="nt" rows="4"></textarea></div>
-  <div style="margin-top:12px"><button class="p" id="fn" disabled>Finish interview and show score</button></div></div>`}
-function stats(){let t=0,n=0,mx=0;Q.forEach(q=>{if(S[q.id]!==undefined){t+=S[q.id];mx+=q.max;n++}});return{t,n,mx,pct:mx?Math.round(t/mx*100):0}}
+  <div><span id="clk" class="mu">Not started</span> <button class="p" id="st">Start interview</button></div></div><div id="live" class="mu" style="margin-top:6px"></div></div>
+  <div class="c"><div class="mu">Scale: 1 to 5 = rating · 0 = asked but not answered · Not asked = skipped (not counted in any result)</div>${h}<div style="margin-top:14px"><label>Interviewer notes (++ strengths, -- weaknesses)</label><textarea id="nt" rows="4"></textarea></div>
+  <div style="margin-top:12px"><button class="p" id="fn" disabled>Finish interview and show score</button></div></div>`;live()}
+
+// Same rules as your sheet: Not asked is never counted; 0 counts as asked.
+function calc(qs,get,grp){let t=0,n=0,mx=0,cnt=0,all=0;
+  qs.forEach((q,i)=>{if(grp&&q.group!==grp)return;cnt++;all+=q.max;const s=get(q,i);if(s!==undefined){t+=s;mx+=q.max;n++}});
+  return{t,n,mx,cnt,all,pct:mx?Math.round(t/mx*100):0,overall:all?Math.round(t/all*100):0}}
+function stats(){const get=q=>S[q.id];return{...calc(Q,get),c:calc(Q,get,"common"),p:calc(Q,get,"position")}}
+function resTable(c,p,a,pn){
+  const row=(l,x,b)=>x.cnt?`<tr${b?' style="font-weight:700"':""}><td>${l}</td><td>${x.n} / ${x.cnt}</td><td>${x.t}</td><td class="${pctCls(x.overall)}">${x.overall}% <span class="mu">(of ${x.all})</span></td><td class="${pctCls(x.pct)}">${x.pct}% <span class="mu">(of ${x.mx})</span></td></tr>`:"";
+  return `<div class="sx"><table><tr><th></th><th>Asked / total</th><th>Total score</th><th>Score % (all questions)</th><th>Actually asked result</th></tr>${row("Common sections (A–D)",c)}${row("Position-wise: "+esc(pn),p)}${c.cnt&&p.cnt?row("Overall",a,1):""}</table></div>`}
+function live(){if(!cur||!Q.length||!$("live"))return;const s=stats();
+  $("live").textContent=`Common ${s.c.t} (${s.c.pct}% asked) · Position-wise ${s.p.t} (${s.p.pct}% asked) · Overall ${s.t}: ${s.overall}% of all, ${s.pct}% asked · ${s.n} of ${Q.length} asked`}
 const suggest=p=>p>=70?"Selected for next round":p>=50?"On hold / Called for trial":"Rejected";
 function finish(){
   const s=stats(),mins=Math.round((cur.end-cur.start)/60000),sg=suggest(s.pct);
   cur.res={s,mins};
-  $("fin").innerHTML=`<div class="c"><h2>Final score</h2><div class="bar"><div><div class="big ${pctCls(s.pct)}">${s.t} / ${s.mx}</div>
-  <div class="mu">${s.pct}% on ${s.n} of ${Q.length} questions asked. Duration ${mins} min (${stamp(cur.start)} to ${stamp(cur.end).slice(11)})</div></div>
-  <div><label>Decision</label><select id="dc">${["Selected for next round","On hold / Called for trial","Rejected","Can be trained / entry level"].map(o=>`<option ${o===sg?"selected":""}>${o}</option>`).join("")}</select></div></div>
+  $("fin").innerHTML=`<div class="c"><h2>Final result</h2>${resTable(s.c,s.p,s,cur.pos)}
+  <div class="mu" style="margin-top:8px">Not-asked questions are not counted. Duration ${mins} min (${stamp(cur.start)} to ${stamp(cur.end).slice(11)})</div>
+  <div style="margin-top:12px"><label>Decision (suggested from the overall actually asked result)</label><select id="dc" style="max-width:320px">${["Selected for next round","On hold / Called for trial","Rejected","Can be trained / entry level"].map(o=>`<option ${o===sg?"selected":""}>${o}</option>`).join("")}</select></div>
   <div style="margin-top:12px"><button class="p" id="sv">Save result</button> <span id="svm" class="mu"></span></div></div>`;
   $("fin").scrollIntoView({behavior:"smooth"})}
 async function save(){
-  const s=cur.res.s,body={savedAt:stamp(new Date()),candidate:cur.name,position:cur.pos,interviewer:$("ivr").value,start:stamp(cur.start),end:stamp(cur.end),minutes:cur.res.mins,total:s.t,maxAsked:s.mx,percent:s.pct+"%",asked:s.n,decision:$("dc").value,notes:$("nt").value,scores:S};
+  const s=cur.res.s,g=x=>({t:x.t,n:x.n,cnt:x.cnt,overall:x.overall+"%",pct:x.pct+"%"});
+  const body={savedAt:stamp(new Date()),candidate:cur.name,position:cur.pos,interviewer:$("ivr").value,start:stamp(cur.start),end:stamp(cur.end),minutes:cur.res.mins,total:s.t,maxAsked:s.mx,percent:s.pct+"%",asked:s.n,decision:$("dc").value,notes:$("nt").value,scores:S,overall:s.overall+"%",totalQuestions:Q.length,maxAll:s.all,common:g(s.c),position_:g(s.p),
+    details:Q.map(q=>[q.group==="common"?"Common":"Position-wise",q.section,q.qid||q.id,q.text,S[q.id]===undefined?"-":S[q.id],q.max])};
   $("sv").disabled=true;$("svm").textContent="Saving…";
   try{await api("interviews",{method:"POST",body:JSON.stringify(body)});
-    hist.push([body.savedAt,body.candidate,body.position,body.interviewer,body.start,body.end,body.minutes,body.total,body.maxAsked,body.percent,body.asked,body.decision,body.notes,JSON.stringify(S)]);
+    hist.push([body.savedAt,body.candidate,body.position,body.interviewer,body.start,body.end,body.minutes,body.total,body.maxAsked,body.percent,body.asked,body.decision,body.notes,JSON.stringify(S),body.overall,body.totalQuestions,body.maxAll,
+      body.common.t,body.common.n,body.common.cnt,body.common.overall,body.common.pct,body.position_.t,body.position_.n,body.position_.cnt,body.position_.overall,body.position_.pct]);
     build();fillFilters();renderAll();$("svm").textContent="Saved. See it under Completed.";$("svm").className="ok"}
   catch(e){$("svm").textContent="Save failed: "+e.message;$("svm").className="bad";$("sv").disabled=false}}
 
@@ -260,7 +287,7 @@ document.addEventListener("click",e=>{
   const b=t.closest("button");if(!b||!cur)return;
   if(b.parentElement.classList.contains("sc")){if(cur.done)return;const id=b.parentElement.dataset.id;
     if(b.dataset.v==="")delete S[id];else S[id]=+b.dataset.v;
-    [...b.parentElement.children].forEach(x=>x.classList.toggle("on",x===b));return}
+    [...b.parentElement.children].forEach(x=>x.classList.toggle("on",x===b));live();return}
   if(b.id==="st"){cur.start=new Date();b.disabled=true;b.textContent="In progress";$("fn").disabled=false;
     tm=setInterval(()=>{const s=Math.floor((new Date()-cur.start)/1000);$("clk").textContent=`Started ${stamp(cur.start).slice(11)}, ${Math.floor(s/60)}m ${s%60}s`},1000)}
   if(b.id==="fn"){cur.end=new Date();cur.done=true;clearInterval(tm);b.disabled=true;finish()}

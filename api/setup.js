@@ -1,4 +1,4 @@
-const { SHEET_ID, PREFIX, RESULTS, RESULT_HEADER, quote, titles, route } = require('../lib/sheets');
+const { SHEET_ID, PREFIX, RESULTS, RESULT_HEADER, quote, titles, ensureResults, ensureDetails, route } = require('../lib/sheets');
 const defaults = require('../lib/defaults');
 
 // Converts [section, question] pairs into the QID layout used by the interview sheet.
@@ -15,6 +15,8 @@ function toLayout(qs) {
 // One-time setup: creates the results tab and starter Q_<Position> tabs if missing.
 module.exports = route(async (req, res, s) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
+  await ensureResults(s);
+  await ensureDetails(s);
   const have = await titles(s);
   const want = [
     { title: RESULTS, data: [RESULT_HEADER] },

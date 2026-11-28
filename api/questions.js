@@ -4,6 +4,8 @@ const SKIP = /^(total dimension score|score\s*%|actually ask question result)/i;
 const clean = (s) => String(s || '').replace(/^question\s*[-–—]?\s*/i, '').replace(/[ \t]+/g, ' ').trim();
 const isText = (c) => { c = String(c ?? '').trim(); return c.length >= 5 && !/^[\d.\s%\-–]+$/.test(c) && !/^score/i.test(c); };
 const STAGE = /^\s*[▶►▸]/;
+// Scoring scale: 1-5 rating, 0 = asked but not answered, "-" (Not asked) = skipped. Override with SCORE_MAX.
+const MAX = Number(process.env.SCORE_MAX) > 0 ? Number(process.env.SCORE_MAX) : 5;
 
 function parseLegacy(v) {            // Section | Question | Max score
   const out = []; const used = new Set(); let section = 'General';
@@ -11,7 +13,7 @@ function parseLegacy(v) {            // Section | Question | Max score
     const a = String(r[0] || '').trim(), b = String(r[1] || '').trim();
     if (!b || SKIP.test(b)) return;
     section = a || section;
-    out.push({ id: `q${out.length + 1}`, qid: '', section, text: b, max: Number(r[2]) > 0 ? Number(r[2]) : 5 });
+    out.push({ id: `q${out.length + 1}`, qid: '', section, text: b, max: Number(r[2]) > 0 ? Number(r[2]) : MAX });
   });
   return out;
 }
@@ -42,15 +44,18 @@ function parse(v) {
     if (/^qid$/i.test(a)) { section = clean(rest.find((c) => /^question/i.test(String(c || '').trim())) || text) || section; continue; }
     if (SKIP.test(a) || SKIP.test(text)) continue;
     if (!a) {
+      if (/^question\b/i.test(text)) { section = clean(text) || section; continue; }
       if (text && (/^[A-F]\.\s+\S/.test(text) || /^\p{Extended_Pictographic}/u.test(text))) section = clean(text.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')) || section;
       continue;
     }
     if (!text) continue;
-    const max = ti === 0 && Number(rest[1]) > 0 && Number(rest[1]) <= 100 ? Number(rest[1]) : 5;
+    const max = MAX;
     const id = !used.has(a) ? a : `q${out.length + 1}`;
     used.add(id);
     out.push({ id, qid: a, section, text, max });
   }
+  // Common sections are titled (A) to (D); everything else is position-specific.
+  out.forEach((q) => { q.group = /^\(\s*[A-D]\s*\)/.test(q.section) ? 'common' : 'position'; });
   return out;
 }
 

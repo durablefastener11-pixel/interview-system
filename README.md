@@ -8,6 +8,15 @@ Position-wise interview portal. Google Form responses are the candidates, each p
 - **Completed:** every saved interview with filters (position, decision, date range, name) and sorting. Click a row for the full question-wise marks, section totals, notes and form details. Print / Save as PDF and CSV download are included.
 - **Interview:** pick a position and candidate, score the questions, save.
 
+## Admin panel (Admin tab)
+Opens with the admin password (`ADMIN_PASSWORD`; if it is not set, `APP_PASSWORD` is used; if neither is set the panel is open to everyone).
+- **Candidates:** add, edit and delete form data (edits write only the cells you changed, so formulas are never overwritten).
+- **Interviews:** edit the interviewer, decision, notes and every question mark (totals and percentages are recalculated), or delete an interview with its question rows.
+- **Questions:** per position, add / edit / delete / reorder questions, choose Common or Position group, set the maximum, switch a question on or off, load the current sheet tab as a starting point, or copy another position's list. Saved lists live in the `Question Bank` tab; a position with no saved list keeps reading its sheet tab.
+- **Dropdown lists & scoring:** decisions (name, colour, order), interviewer names, highest mark, the Selected / Hold percentages, mark labels.
+- **Design & fields:** title, subtitle, accent colour, light/dark, corner roundness, text size, which form column is the name / position / date / phone, and which candidate fields are shown, renamed and ordered. Saved in the `Portal Settings` tab.
+Every edit or delete re-checks that the row still holds the same record, so a stale screen can never change the wrong row.
+
 ## Google Sheet layout
 | Tab | Purpose |
 |---|---|

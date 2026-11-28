@@ -26,6 +26,30 @@ Everything above the first `QID` row (candidate form data) is ignored.
 
 Optional Vercel variables: `CANDIDATES_TAB` (form tab name), `POSITION_TABS` (comma list of position tab names), `EXCLUDE_TABS` (helper tabs to hide), `NAME_COLUMN` / `POSITION_COLUMN` (exact header text).
 
+## Scoring and results (same as your sheet)
+Every question uses the same options: **1 to 5** = rating, **0** = asked but not answered (counts as asked), **Not asked** = skipped (the "-" in your sheet, never counted anywhere).
+
+Results are shown in three rows, each with the same three numbers as your sheet:
+| Row | Questions included |
+|---|---|
+| **Common sections (A-D)** | Sections titled `(A)` to `(D)`, identical in every position tab |
+| **Position-wise** | Everything after them in that position's tab (the `Question (FIELD SALES)` block, `▶` stages, numbered questions) |
+| **Overall** | Both together |
+
+- **Total score** = sum of marks (`=SUM(...)`)
+- **Score % (all questions)** = total / (number of questions x 5), e.g. 31 / 225
+- **Actually asked result** = total / (number of asked questions x 5)
+
+The decision is suggested from the overall actually asked result (70% or more selected, 50 to 69% hold/trial, below 50% rejected) and can be changed before saving.
+
+**Where results are stored in Google Sheets**
+- `Interviews`: one row per interview, with overall, common and position-wise totals and percentages.
+- `Interview Details`: one row per question (group, section, QID, question, score, max), created automatically. `-` means not asked.
+
+## Recommended Vercel variable
+Your workbook has many helper tabs, so list the real position tabs explicitly:
+`POSITION_TABS` = `Business Development Executive - Field,Q_Accountant,Business Development Executive - Inhouse,HR Executive Assistant,Business Development Executive - OEM,Data Research,Dispatch Executive,Machine Operator,Business Development Executive - Export,Social Media Manager,Graphics Designer`
+
 ## 1. Google Cloud (service account)
 1. Go to console.cloud.google.com and create a project.
 2. APIs & Services > Library > enable **Google Sheets API**.

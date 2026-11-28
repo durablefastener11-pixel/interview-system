@@ -3,23 +3,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interview Portal</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#dfe3e8;--ac:#1d4ed8;--ok:#15803d;--wa:#b45309;--bad:#b91c1c;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#101318;--card:#181d24;--tx:#e8eaed;--mu:#98a2b3;--bd:#2a313b;--ac:#7aa2ff;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171}}
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#dfe3e8;--ac:#1d4ed8;--ok:#15803d;--wa:#b45309;--bad:#b91c1c;--on:#fff;--rad:8px;--fs:15px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--bg:#101318;--card:#181d24;--tx:#e8eaed;--mu:#98a2b3;--bd:#2a313b;--ac:#7aa2ff;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;--on:#101318;color-scheme:dark}}
+:root[data-mode="dark"]{--bg:#101318;--card:#181d24;--tx:#e8eaed;--mu:#98a2b3;--bd:#2a313b;--ac:#7aa2ff;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;--on:#101318;color-scheme:dark}
+:root[data-mode="light"]{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:1000px;margin:0 auto;padding:16px}
 h1{font-size:21px;margin:0}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 6px}
 .mu{color:var(--mu);font-size:13px}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin:12px 0}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin:12px 0}
 .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.r{grid-template-columns:1fr}}
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
-select,input,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:7px 10px;width:100%}
-button{width:auto;cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+select,input,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:calc(var(--rad) - 2px);padding:7px 10px;width:100%}
+button{width:auto;cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:var(--on)}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.kv div{font-size:14px;word-break:break-word}.kv b{display:block;font-size:12px;color:var(--mu);font-weight:500}
 .q{padding:10px 0;border-top:1px solid var(--bd)}
 .sc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sc button{padding:4px 11px;min-width:38px}
-.sc button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}.sc button.sk.on{background:var(--mu);border-color:var(--mu)}
+.sc button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}.sc button.sk.on{background:var(--mu);border-color:var(--mu)}
 .sec{font-weight:600;margin:20px 0 4px;padding:7px 10px;background:var(--bg);border-left:3px solid var(--ac);border-radius:4px}.q .t{white-space:pre-line}.qid{display:inline-block;min-width:38px;color:var(--mu);font-size:12px;font-weight:600}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .big{font-size:36px;font-weight:700;line-height:1.1}
@@ -28,8 +30,8 @@ button{width:auto;cursor:pointer}button.p{background:var(--ac);border-color:var(
 #msg{font-size:13px;margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mu);font-weight:500;font-size:12px}
 .sx{overflow-x:auto}.hide{display:none}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{border-radius:99px}.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px}.stat .n{font-size:28px;font-weight:700;line-height:1.1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{border-radius:99px}.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:12px}.stat .n{font-size:28px;font-weight:700;line-height:1.1}
 .flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
 .day{font-weight:600;margin:16px 0 4px;padding:6px 10px;background:var(--bg);border-radius:4px;display:flex;justify-content:space-between}
@@ -38,9 +40,9 @@ tr[data-row]{cursor:pointer}tr[data-row]:hover{background:var(--bg)}
 .barw{display:inline-block;width:70px;height:6px;background:var(--bd);border-radius:3px;vertical-align:middle}.bar2{display:block;height:6px;background:var(--ac);border-radius:3px}
 tr.sh td{background:var(--bg);font-weight:600}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);overflow:auto;padding:16px;z-index:20}
-#modal .box{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
-.grp{margin:22px 0 4px;padding:8px 12px;background:var(--ac);color:var(--bg);border-radius:6px;font-weight:700}
-tr.gh td{background:var(--ac);color:var(--bg);font-weight:700}
+#modal .box{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:16px}
+.grp{margin:22px 0 4px;padding:8px 12px;background:var(--ac);color:var(--on);border-radius:calc(var(--rad) - 2px);font-weight:700}
+tr.gh td{background:var(--ac);color:var(--on);font-weight:700}
 .sc button.on[data-v="0"]{background:#7c3f00;border-color:#7c3f00;color:#fff}
 .sc button.on[data-v="1"],.sc button.on[data-v="2"]{background:#dc2626;border-color:#dc2626;color:#fff}
 .sc button.on[data-v="3"]{background:#f59e0b;border-color:#f59e0b;color:#1b1f24}
@@ -53,10 +55,10 @@ tr.gh td{background:var(--ac);color:var(--bg);font-weight:700}
 <div class="bar" style="justify-content:flex-start"><input id="pw" type="password" style="max-width:260px"><button class="p" id="go">Open portal</button></div></div>
 
 <div id="app" class="hide">
-<div class="bar"><div><h1>Interview Portal</h1><div class="mu">Candidates, pending and completed interviews, all in one place.</div></div>
+<div class="bar"><div><h1 id="ttl">Interview Portal</h1><div class="mu" id="sub">Candidates, pending and completed interviews, all in one place.</div></div>
 <div><button id="reload">Refresh data</button> <button id="setup">Set up sheet</button></div></div>
 <div id="msg" class="mu"></div>
-<div class="tabs"><button data-view="over" class="on">Overview</button><button data-view="pend">Pending</button><button data-view="done">Completed</button><button data-view="intv">Interview</button></div>
+<div class="tabs"><button data-view="over" class="on">Overview</button><button data-view="pend">Pending</button><button data-view="done">Completed</button><button data-view="intv">Interview</button><button data-view="adm">Admin</button></div>
 
 <section id="v-over"></section>
 
@@ -84,8 +86,10 @@ tr.gh td{background:var(--ac);color:var(--bg);font-weight:700}
 <section id="v-intv" class="hide">
 <div class="c"><h2>Candidate</h2>
 <div class="r"><div><label>Position</label><select id="pos"></select></div><div><label>Candidate</label><select id="cand"></select></div></div>
-<div style="margin-top:10px"><label>Interviewer</label><input id="ivr" placeholder="e.g. VRS" style="max-width:300px"></div></div>
+<div style="margin-top:10px"><label>Interviewer</label><input id="ivr" list="ivlist" placeholder="e.g. VRS" style="max-width:300px"><datalist id="ivlist"></datalist></div></div>
 <div id="det"></div><div id="qs"></div><div id="fin"></div></section>
+
+<section id="v-adm" class="hide"><div id="adm-msg" class="mu" style="margin-bottom:8px"></div><div id="adm-body"></div></section>
 </div></div>
 
 <div id="modal" class="hide"><div class="box" id="mbox"></div></div>
@@ -111,26 +115,25 @@ function pdt(s){if(!s)return null;s=String(s).trim();
 const dk=d=>d?`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`:"";
 const fmtD=d=>d?`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()}`:"No date";
 const fmtT=d=>d?`${z(d.getHours())}:${z(d.getMinutes())}`:"";
-const decCls=d=>/select/i.test(d)?"ok":/hold|trial|train/i.test(d)?"wa":/reject/i.test(d)?"bad":"mu";
-const tag=d=>`<span class="tag ${decCls(d)}">${esc(d||"-")}</span>`;
+const tag=d=>`<span class="tag ${toneOf(d)}">${esc(d||"-")}</span>`;
 const pctCls=p=>p>=70?"ok":p>=50?"wa":"bad";
 
-let H=[],rows=[],rp=[],ci={n:1,p:2,t:0,ph:-1},hist=[],cands=[],ivs=[],doneList=[],cur=null,Q=[],S={},tm=null,QC={};
+let H=[],rows=[],rn=[],hn=[],rp=[],ci={n:1,p:2,t:0,ph:-1},hist=[],cands=[],ivs=[],doneList=[],cur=null,Q=[],S={},tm=null,QC={};
 const keyOf=(n,p)=>(n||"").trim().toLowerCase()+"|"+(p||"").trim().toLowerCase();
 
 async function load(){
   try{
     msg("Loading from Google Sheets…");
-    const c=await api("candidates");H=c.headers;rows=c.rows;rp=c.positions||[];
+    const c=await api("candidates");H=c.headers;rows=c.rows;rn=c.rowNums||[];rp=c.positions||[];
     ci.n=c.cols.name;ci.p=c.cols.pos;ci.t=c.cols.ts;ci.ph=c.cols.phone;
-    hist=(await api("interviews")).rows;QC={};
+    const iv=await api("interviews");hist=iv.rows;hn=iv.rowNums||[];QC={};
     build();fillPos();fillFilters();renderAll();
     msg(`${rows.length} candidate(s) and ${hist.length} saved interview(s) loaded.`,"ok");
   }catch(e){msg(e.message,"bad");try{const h=await api("health");msg(e.message+" | Tabs found: "+h.tabs.join(", "),"bad")}catch(_){}}
 }
 function build(){
   cands=rows.flatMap((r,i)=>(rp[i]||[]).map(p=>({i,r,name:(r[ci.n]||"").trim(),pos:p,ts:pdt(r[ci.t])}))).filter(c=>c.name&&c.pos);
-  ivs=hist.map((h,i)=>({h,i,name:(h[1]||"").trim(),pos:(h[2]||"").trim(),dt:pdt(h[4]||h[0]),pct:parseInt(h[9])||0,total:h[7],max:h[8],dec:h[11]||"",by:h[3]||"",mins:h[6]||"",notes:h[12]||"",raw:h[13]||"",overall:h[14]?parseInt(h[14]):null,totalQ:+h[15]||0,cm:h[21]?{t:h[17],n:h[18],c:h[19],all:h[20],pct:h[21]}:null,ps:h[26]?{t:h[22],n:h[23],c:h[24],all:h[25],pct:h[26]}:null}));
+  ivs=hist.map((h,i)=>({h,i,row:hn[i],name:(h[1]||"").trim(),pos:(h[2]||"").trim(),dt:pdt(h[4]||h[0]),pct:parseInt(h[9])||0,total:h[7],max:h[8],dec:h[11]||"",by:h[3]||"",mins:h[6]||"",notes:h[12]||"",raw:h[13]||"",overall:h[14]?parseInt(h[14]):null,totalQ:+h[15]||0,cm:h[21]?{t:h[17],n:h[18],c:h[19],all:h[20],pct:h[21]}:null,ps:h[26]?{t:h[22],n:h[23],c:h[24],all:h[25],pct:h[26]}:null}));
   const last={};ivs.forEach(v=>{const k=keyOf(v.name,v.pos);if(!last[k]||(v.dt||0)>(last[k].dt||0))last[k]=v});
   cands.forEach(c=>c.iv=last[keyOf(c.name,c.pos)]||null);
 }
@@ -138,11 +141,12 @@ const allPos=()=>[...new Set([...cands.map(c=>c.pos),...ivs.map(v=>v.pos)].filte
 function fillFilters(){
   const opt=(id,list,first)=>{const el=$(id),v=el.value;el.innerHTML=`<option value="">${first}</option>`+list.map(x=>`<option>${esc(x)}</option>`).join("");el.value=list.includes(v)?v:""};
   opt("pf-pos",allPos(),"All positions");opt("df-pos",allPos(),"All positions");
-  opt("df-dec",[...new Set(["Selected for next round","On hold / Called for trial","Rejected","Can be trained / entry level",...ivs.map(v=>v.dec).filter(Boolean)])],"All decisions");
+  opt("df-dec",[...new Set([...settings.lists.decisions.map(d=>d.name),...ivs.map(v=>v.dec).filter(Boolean)])],"All decisions");
 }
 function show(v){
   document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
-  ["over","pend","done","intv"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));
+  ["over","pend","done","intv","adm"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));
+  if(v==="adm")renderAdmin();else applyTheme(settings.theme);
 }
 function renderAll(){renderOver();renderPend();renderDone()}
 
@@ -207,7 +211,7 @@ async function openDetail(i){
   <div class="bar" style="margin-top:10px"><h2 style="margin:0">${esc(v.name)} <span class="mu">${esc(v.pos)}</span></h2><div>${tag(v.dec)}<div class="mu" style="margin-top:4px">${fmtD(v.dt)} ${fmtT(v.dt)}${v.by?" · by "+esc(v.by):""}${v.mins?" · "+esc(v.mins)+" min":""}</div></div></div>
   <div style="margin:10px 0">${res}</div>
   ${v.notes?`<div class="c"><h3>Interviewer notes</h3><div style="white-space:pre-line">${esc(v.notes)}</div></div>`:""}
-  ${cand?`<div class="c"><h3>Candidate form details</h3><div class="kv">${H.map((h,k)=>cand.r[k]?`<div><b>${esc(h)}</b>${esc(cand.r[k])}</div>`:"").join("")}</div></div>`:""}
+  ${cand?`<div class="c"><h3>Candidate form details</h3><div class="kv">${fieldsHtml(cand.r)}</div></div>`:""}
   <h3 style="margin-top:14px">Question-wise marks</h3><div class="sx"><table><tr><th>QID</th><th>Question</th><th>Marks</th></tr>${trs}</table></div>`;
 }
 
@@ -228,7 +232,7 @@ async function pick(){
   clearInterval(tm);$("fin").innerHTML="";S={};Q=[];cur=null;
   const i=$("cand").value;if(i===""){$("det").innerHTML="";$("qs").innerHTML="";return}
   const r=rows[+i];cur={row:r,name:(r[ci.n]||"").trim(),pos:$("pos").value,start:null,end:null,done:false};
-  $("det").innerHTML=`<div class="c"><h2>${esc(cur.name)}: form details</h2><div class="kv">${H.map((h,k)=>r[k]?`<div><b>${esc(h)}</b>${esc(r[k])}</div>`:"").join("")}</div></div>`;
+  $("det").innerHTML=`<div class="c"><h2>${esc(cur.name)}: form details</h2><div class="kv">${fieldsHtml(r)}</div></div>`;
   $("qs").innerHTML='<div class="c mu">Loading questions…</div>';
   try{const q=await api("questions?position="+encodeURIComponent(cur.pos));
     if(!q.questions.length){$("qs").innerHTML=`<div class="c bad">${esc(q.error||"No questions found for this position.")}</div>`;return}
@@ -239,10 +243,10 @@ function renderQs(){
   Q.forEach(q=>{
     if(q.group!==grp){grp=q.group;h+=`<div class="grp">${grp==="common"?"Common questions (A–D): same for every position":"Position-wise questions: "+esc(cur.pos)}</div>`}
     if(q.section!==sec){sec=q.section;h+=`<div class="sec">${esc(sec)}</div>`}
-    h+=`<div class="q"><div class="t">${q.qid?`<span class="qid">${esc(q.qid)}</span> `:""}${esc(q.text)}</div><div class="sc" data-id="${esc(q.id)}">${Array.from({length:q.max+1},(_,n)=>`<button data-v="${n}"${n===0?' title="Asked, not answered"':""}>${n}</button>`).join("")}<button class="sk on" data-v="">Not asked</button></div></div>`});
+    h+=`<div class="q"><div class="t">${q.qid?`<span class="qid">${esc(q.qid)}</span> `:""}${esc(q.text)}</div><div class="sc" data-id="${esc(q.id)}">${Array.from({length:q.max+1},(_,n)=>`<button data-v="${n}" title="${esc(lab(n))}">${n}</button>`).join("")}<button class="sk on" data-v="">Not asked</button></div></div>`});
   $("qs").innerHTML=`<div class="c sticky"><div class="bar"><div><b>Interview: ${esc(cur.name)}</b><div class="mu">${esc(cur.pos)}, ${Q.length} questions from tab “${esc(cur.tab)}”</div></div>
   <div><span id="clk" class="mu">Not started</span> <button class="p" id="st">Start interview</button></div></div><div id="live" class="mu" style="margin-top:6px"></div></div>
-  <div class="c"><div class="mu">Scale: 1 to 5 = rating · 0 = asked but not answered · Not asked = skipped (not counted in any result)</div>${h}<div style="margin-top:14px"><label>Interviewer notes (++ strengths, -- weaknesses)</label><textarea id="nt" rows="4"></textarea></div>
+  <div class="c"><div class="mu">Scale: 1 to ${settings.scoring.max} = rating · 0 = asked but not answered · Not asked = skipped (not counted in any result)</div>${h}<div style="margin-top:14px"><label>Interviewer notes (++ strengths, -- weaknesses)</label><textarea id="nt" rows="4"></textarea></div>
   <div style="margin-top:12px"><button class="p" id="fn" disabled>Finish interview and show score</button></div></div>`;live()}
 
 // Same rules as your sheet: Not asked is never counted; 0 counts as asked.
@@ -255,13 +259,14 @@ function resTable(c,p,a,pn){
   return `<div class="sx"><table><tr><th></th><th>Asked / total</th><th>Total score</th><th>Score % (all questions)</th><th>Actually asked result</th></tr>${row("Common sections (A–D)",c)}${row("Position-wise: "+esc(pn),p)}${c.cnt&&p.cnt?row("Overall",a,1):""}</table></div>`}
 function live(){if(!cur||!Q.length||!$("live"))return;const s=stats();
   $("live").textContent=`Common ${s.c.t} (${s.c.pct}% asked) · Position-wise ${s.p.t} (${s.p.pct}% asked) · Overall ${s.t}: ${s.overall}% of all, ${s.pct}% asked · ${s.n} of ${Q.length} asked`}
-const suggest=p=>p>=70?"Selected for next round":p>=50?"On hold / Called for trial":"Rejected";
+const decBy=t=>(settings.lists.decisions.find(x=>x.tone===t)||{}).name;
+const suggest=p=>{const d=settings.lists.decisions;return p>=settings.scoring.selectAt?(decBy("ok")||d[0].name):p>=settings.scoring.holdAt?(decBy("wa")||d[0].name):(decBy("bad")||d[d.length-1].name)};
 function finish(){
   const s=stats(),mins=Math.round((cur.end-cur.start)/60000),sg=suggest(s.pct);
   cur.res={s,mins};
   $("fin").innerHTML=`<div class="c"><h2>Final result</h2>${resTable(s.c,s.p,s,cur.pos)}
   <div class="mu" style="margin-top:8px">Not-asked questions are not counted. Duration ${mins} min (${stamp(cur.start)} to ${stamp(cur.end).slice(11)})</div>
-  <div style="margin-top:12px"><label>Decision (suggested from the overall actually asked result)</label><select id="dc" style="max-width:320px">${["Selected for next round","On hold / Called for trial","Rejected","Can be trained / entry level"].map(o=>`<option ${o===sg?"selected":""}>${o}</option>`).join("")}</select></div>
+  <div style="margin-top:12px"><label>Decision (suggested from the overall actually asked result)</label><select id="dc" style="max-width:320px">${settings.lists.decisions.map(d=>d.name).map(o=>`<option ${o===sg?"selected":""}>${esc(o)}</option>`).join("")}</select></div>
   <div style="margin-top:12px"><button class="p" id="sv">Save result</button> <span id="svm" class="mu"></span></div></div>`;
   $("fin").scrollIntoView({behavior:"smooth"})}
 async function save(){
@@ -270,10 +275,215 @@ async function save(){
     details:Q.map(q=>[q.group==="common"?"Common":"Position-wise",q.section,q.qid||q.id,q.text,S[q.id]===undefined?"-":S[q.id],q.max])};
   $("sv").disabled=true;$("svm").textContent="Saving…";
   try{await api("interviews",{method:"POST",body:JSON.stringify(body)});
-    hist.push([body.savedAt,body.candidate,body.position,body.interviewer,body.start,body.end,body.minutes,body.total,body.maxAsked,body.percent,body.asked,body.decision,body.notes,JSON.stringify(S),body.overall,body.totalQuestions,body.maxAll,
-      body.common.t,body.common.n,body.common.cnt,body.common.overall,body.common.pct,body.position_.t,body.position_.n,body.position_.cnt,body.position_.overall,body.position_.pct]);
-    build();fillFilters();renderAll();$("svm").textContent="Saved. See it under Completed.";$("svm").className="ok"}
+    await refreshIv();$("svm").textContent="Saved. See it under Completed.";$("svm").className="ok"}
   catch(e){$("svm").textContent="Save failed: "+e.message;$("svm").className="bad";$("sv").disabled=false}}
+
+/* ---------- Settings, theme, custom fields ---------- */
+const DEF={theme:{title:"Interview Portal",subtitle:"Candidates, pending and completed interviews, all in one place.",accent:"#1d4ed8",mode:"auto",radius:8,fontSize:15},
+  lists:{decisions:[{name:"Selected for next round",tone:"ok"},{name:"On hold / Called for trial",tone:"wa"},{name:"Rejected",tone:"bad"},{name:"Can be trained / entry level",tone:"wa"}],interviewers:[]},
+  scoring:{max:5,selectAt:70,holdAt:50,labels:["Not answered","Poor","Below average","Average","Good","Excellent"]},fields:{items:[]},columns:{name:"",pos:"",ts:"",phone:""}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let settings=clone(DEF);
+const lab=n=>settings.scoring.labels[n]||(n===0?"Asked, not answered":"");
+function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255}
+function applyTheme(t){const r=document.documentElement;r.dataset.mode=t.mode||"auto";
+  if(t.accent.toLowerCase()==="#1d4ed8"){r.style.removeProperty("--ac");r.style.removeProperty("--on")}
+  else{r.style.setProperty("--ac",t.accent);r.style.setProperty("--on",lum(t.accent)>.6?"#111":"#fff")}
+  r.style.setProperty("--rad",t.radius+"px");r.style.setProperty("--fs",t.fontSize+"px");
+  $("ttl").textContent=t.title;$("sub").textContent=t.subtitle;document.title=t.title}
+function applySettings(){applyTheme(settings.theme);
+  $("ivlist").innerHTML=settings.lists.interviewers.map(n=>`<option value="${esc(n)}">`).join("");
+  if(cands.length||rows.length){fillFilters();renderAll()}}
+async function loadSettings(){try{const r=await api("settings");settings=clone(DEF);for(const k of Object.keys(DEF))settings[k]={...DEF[k],...(r.settings[k]||{})}}catch(e){if(e.message==="Wrong password")throw e;settings=clone(DEF)}applySettings()}
+function fieldItems(){const base=H.map((h,i)=>({i,h})).filter(x=>x.h),used=new Set(),out=[];
+  (settings.fields.items||[]).forEach(s=>{const b=base.find(x=>x.h===s.h&&!used.has(x.i));if(b){used.add(b.i);out.push({...b,label:s.label,show:s.show!==false})}});
+  base.forEach(b=>{if(!used.has(b.i))out.push({...b,label:"",show:true})});return out}
+const fieldsHtml=r=>fieldItems().filter(x=>x.show).map(x=>r[x.i]?`<div><b>${esc(x.label||x.h)}</b>${esc(r[x.i])}</div>`:"").join("");
+const toneOf=d=>{const x=settings.lists.decisions.find(y=>y.name===d);return x?x.tone:(/select/i.test(d)?"ok":/hold|trial|train/i.test(d)?"wa":/reject/i.test(d)?"bad":"mu")};
+
+/* ---------- Admin panel ---------- */
+const adm={ok:false,sub:"cand",q:"",pos:"",bank:[],list:{},extra:[],tabPos:null,draft:null,pw:sessionStorage.getItem("apw")||""};
+async function apiA(path,opt={}){
+  const r=await fetch("/api/"+path,{...opt,headers:{"Content-Type":"application/json","x-app-password":pwd(),"x-admin-password":adm.pw}});
+  const j=await r.json().catch(()=>({error:"Bad response"}));
+  if(r.status===401){sessionStorage.removeItem("pw");$("app").classList.add("hide");$("login").classList.remove("hide");throw new Error("Wrong password")}
+  if(r.status===403){adm.ok=false;adm.pw="";sessionStorage.removeItem("apw");throw new Error(j.error||"Admin password required")}
+  if(!r.ok)throw new Error(j.error||"Request failed");return j}
+const post=(path,o)=>apiA(path,{method:"POST",body:JSON.stringify(o)});
+const amsg=(t,c)=>{const e=$("adm-msg");if(e){e.textContent=t;e.className=c||"mu"}};
+const fm=(t,c)=>{const e=$("fm");if(e){e.textContent=t;e.className=c||"mu"}else amsg(t,c)};
+const openModal=h=>{$("mbox").innerHTML=h;$("modal").classList.remove("hide")};
+const closeModal=()=>$("modal").classList.add("hide");
+const setPath=(o,p,v)=>{const k=p.split(".");let c=o;for(let i=0;i<k.length-1;i++)c=c[k[i]];c[k[k.length-1]]=v};
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+const pane=()=>$("adm-pane");
+
+async function renderAdmin(){
+  const el=$("adm-body");
+  if(!adm.ok){
+    try{adm.list=(await apiA("bank")).positions||{};adm.ok=true}
+    catch(e){el.innerHTML=/Admin password/.test(e.message)?`<div class="c"><h2>Admin password</h2><div class="mu">Needed to add, edit or delete data and change settings.</div><div class="bar" style="justify-content:flex-start;margin-top:8px"><input id="apw" type="password" style="max-width:260px"><button class="p" data-a="alogin">Unlock</button></div><div class="bad" style="margin-top:6px">${adm.pw?"":""}</div></div>`:`<div class="c bad">${esc(e.message)}</div>`;return}
+  }
+  const subs=[["cand","Candidates"],["int","Interviews"],["q","Questions"],["lists","Dropdown lists & scoring"],["design","Design & fields"]];
+  el.innerHTML=`<div class="tabs">${subs.map(([k,l])=>`<button data-a="sub" data-s="${k}" class="${adm.sub===k?"on":""}">${l}</button>`).join("")}</div><div id="adm-pane"></div>`;
+  await renderPane()}
+async function renderPane(){const p=pane();if(!p)return;
+  if(adm.sub==="cand"){p.innerHTML=admCand()}
+  else if(adm.sub==="int"){p.innerHTML=admInt()}
+  else if(adm.sub==="q"){await admQ()}
+  else if(adm.sub==="lists"){p.innerHTML=admLists()}
+  else{p.innerHTML=admDesign()}}
+
+/* --- Candidates --- */
+function admCandList(){
+  const q=adm.q.toLowerCase(),l=rows.map((r,i)=>({r,i})).filter(o=>!q||(o.r[ci.n]||"").toLowerCase().includes(q));
+  return `<div class="mu">${l.length} candidate(s)${l.length>300?", showing the first 300":""}</div><table><tr><th>Row</th><th>Name</th><th>Position(s)</th><th>Applied</th><th></th></tr>${l.slice(0,300).map(o=>`<tr><td class="mu">${rn[o.i]}</td><td><b>${esc(o.r[ci.n])}</b></td><td>${esc(o.r[ci.p])}</td><td>${fmtD(pdt(o.r[ci.t]))}</td><td style="white-space:nowrap"><button data-a="cedit" data-i="${o.i}">Edit</button> <button data-a="cdel" data-i="${o.i}">Delete</button></td></tr>`).join("")}</table>`}
+const admCand=()=>`<div class="bar"><input id="adm-q" placeholder="Search name" value="${esc(adm.q)}" style="max-width:260px"><button class="p" data-a="cadd">Add candidate</button></div><div class="c sx" id="adm-list">${admCandList()}</div>`;
+function candForm(i){
+  const r=i===null?[]:rows[i];
+  const f=H.map((h,k)=>{if(!h)return"";const v=r[k]??"",long=String(v).length>70||/\n/.test(v),isP=k===ci.p;
+    return `<div${long?' style="grid-column:1/-1"':""}><label>${esc(h)}${isP?" (several positions: separate with a comma)":""}</label>${long?`<textarea data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}"${isP?' list="poslist"':""}>`}</div>`}).join("");
+  openModal(`<h2>${i===null?"Add candidate":"Edit candidate"}</h2><div class="r">${f}</div><datalist id="poslist">${allPos().map(p=>`<option value="${esc(p)}">`).join("")}</datalist>
+  <div class="mu" style="margin-top:8px">${i===null?"The date and time are filled in automatically if left empty.":"Only the fields you change are written to the sheet. Saved interviews stay linked by name and position, so rename with care."}</div>
+  <div class="bar" style="margin-top:12px"><span id="fm" class="mu"></span><div><button id="mclose">Cancel</button> <button class="p" data-a="csave" data-i="${i===null?"new":i}">Save</button></div></div>`)}
+async function saveCand(b){
+  const id=b.dataset.i,v={};document.querySelectorAll("#mbox [data-k]").forEach(e=>v[e.dataset.k]=e.value.trim());
+  if(!v[ci.n]){fm("Name is required.","bad");return}
+  b.disabled=true;
+  try{
+    if(id==="new"){const a=H.map((h,k)=>v[k]??"");if(!a[ci.t])a[ci.t]=stamp(new Date());await post("records",{type:"candidate",op:"add",values:a})}
+    else{const i=+id,ch={};H.forEach((h,k)=>{if(h&&(v[k]??"")!==(rows[i][k]??""))ch[k]=v[k]});
+      await post("records",{type:"candidate",op:"update",row:rn[i],nameCol:ci.n,expectName:rows[i][ci.n],changes:ch})}
+    closeModal();await load();renderAdmin();amsg("Candidate saved.","ok")
+  }catch(e){b.disabled=false;fm(e.message,"bad")}}
+async function delCand(i){
+  const r=rows[i];if(!confirm(`Delete ${r[ci.n]} from the form data? This removes the row from Google Sheets.`))return;
+  await post("records",{type:"candidate",op:"delete",row:rn[i],nameCol:ci.n,expectName:r[ci.n]});
+  await load();renderAdmin();amsg("Candidate deleted.","ok")}
+
+/* --- Interviews --- */
+function admIntList(){
+  const q=adm.q.toLowerCase(),l=ivs.map((v,i)=>({v,i})).filter(o=>!q||o.v.name.toLowerCase().includes(q)).sort((a,b)=>(b.v.dt||0)-(a.v.dt||0));
+  return `<div class="mu">${l.length} interview(s)</div><table><tr><th>Date</th><th>Candidate</th><th>Position</th><th>Interviewer</th><th>Overall</th><th>Decision</th><th></th></tr>${l.map(o=>`<tr><td>${fmtD(o.v.dt)} <span class="mu">${fmtT(o.v.dt)}</span></td><td><b>${esc(o.v.name)}</b></td><td>${esc(o.v.pos)}</td><td>${esc(o.v.by)}</td><td class="${pctCls(o.v.pct)}"><b>${o.v.pct}%</b></td><td>${tag(o.v.dec)}</td><td style="white-space:nowrap"><button data-a="iedit" data-i="${o.i}">Edit</button> <button data-a="idel" data-i="${o.i}">Delete</button></td></tr>`).join("")}</table>`}
+const admInt=()=>`<div class="bar"><input id="adm-q" placeholder="Search candidate" value="${esc(adm.q)}" style="max-width:260px"></div><div class="c sx" id="adm-list">${admIntList()}</div>`;
+const rowOf=b=>[b.savedAt,b.candidate,b.position,b.interviewer,b.start,b.end,b.minutes,b.total,b.maxAsked,b.percent,b.asked,b.decision,b.notes,JSON.stringify(b.scores),b.overall,b.totalQuestions,b.maxAll,b.common.t,b.common.n,b.common.cnt,b.common.overall,b.common.pct,b.position_.t,b.position_.n,b.position_.cnt,b.position_.overall,b.position_.pct];
+async function intForm(idx){
+  const v=ivs[idx];openModal('<div class="mu">Loading…</div>');
+  const qs=await questionsFor(v.pos);let sc={};try{sc=JSON.parse(v.raw||"{}")}catch(e){}
+  const val=(q,n)=>sc[q.id]!==undefined?sc[q.id]:sc["q"+(n+1)];
+  let grp="",sec="",t="";
+  qs.forEach((q,n)=>{if(q.group!==grp){grp=q.group;t+=`<tr class="gh"><td colspan="3">${grp==="common"?"Common questions (A–D)":"Position-wise questions"}</td></tr>`}
+    if(q.section!==sec){sec=q.section;t+=`<tr class="sh"><td colspan="3">${esc(sec)}</td></tr>`}
+    const s=val(q,n);t+=`<tr><td class="qid">${esc(q.qid)}</td><td style="white-space:pre-line">${esc(q.text)}</td><td><select data-q="${esc(q.id)}" style="width:auto"><option value="">Not asked</option>${Array.from({length:q.max+1},(_,x)=>`<option${s===x?" selected":""}>${x}</option>`).join("")}</select></td></tr>`});
+  const decs=settings.lists.decisions.map(d=>d.name);if(v.dec&&!decs.includes(v.dec))decs.push(v.dec);
+  openModal(`<h2>Edit interview: ${esc(v.name)} <span class="mu">${esc(v.pos)} · ${fmtD(v.dt)}</span></h2>
+  <div class="r"><div><label>Interviewer</label><input id="e-by" list="ivlist" value="${esc(v.by)}"></div><div><label>Decision</label><select id="e-dec">${decs.map(d=>`<option${d===v.dec?" selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
+  <div style="margin-top:10px"><label>Notes</label><textarea id="e-nt" rows="3">${esc(v.notes)}</textarea></div>
+  <h3 style="margin-top:14px">Marks</h3>${qs.length?`<div class="sx"><table>${t}</table></div>`:'<div class="mu">Questions for this position are not available, so only the details above can be edited.</div>'}
+  <div class="bar" style="margin-top:12px"><span id="fm" class="mu">Totals and percentages are recalculated when you save.</span><div><button id="mclose">Cancel</button> <button class="p" data-a="isave" data-i="${idx}">Save changes</button></div></div>`)}
+async function saveInt(b){
+  const v=ivs[+b.dataset.i],qs=await questionsFor(v.pos);b.disabled=true;
+  const by=$("e-by").value.trim(),dec=$("e-dec").value,nt=$("e-nt").value;
+  try{
+    let row,details=[];
+    if(qs.length){
+      const S2={};document.querySelectorAll("#mbox [data-q]").forEach(e=>{if(e.value!=="")S2[e.dataset.q]=+e.value});
+      const get=q=>S2[q.id],a=calc(qs,get),c=calc(qs,get,"common"),p=calc(qs,get,"position"),g=x=>({t:x.t,n:x.n,cnt:x.cnt,overall:x.overall+"%",pct:x.pct+"%"});
+      row=rowOf({savedAt:v.h[0],candidate:v.h[1],position:v.h[2],interviewer:by,start:v.h[4],end:v.h[5],minutes:v.h[6],total:a.t,maxAsked:a.mx,percent:a.pct+"%",asked:a.n,decision:dec,notes:nt,scores:S2,overall:a.overall+"%",totalQuestions:qs.length,maxAll:a.all,common:g(c),position_:g(p)});
+      details=qs.map(q=>[q.group==="common"?"Common":"Position-wise",q.section,q.qid||q.id,q.text,S2[q.id]===undefined?"-":S2[q.id],q.max])
+    }else{row=v.h.slice();while(row.length<27)row.push("");row[3]=by;row[11]=dec;row[12]=nt}
+    await post("records",{type:"interview",op:"update",row:v.row,expect:{savedAt:v.h[0],candidate:v.h[1]},values:row,details});
+    closeModal();await refreshIv();renderAdmin();amsg("Interview updated.","ok")
+  }catch(e){b.disabled=false;fm(e.message,"bad")}}
+async function delInt(idx){
+  const v=ivs[idx];if(!v.row){amsg("Refresh the data first (Refresh data button).","bad");return}if(!confirm(`Delete the interview of ${v.name} (${v.pos}, ${fmtD(v.dt)})? This removes it and its question marks from Google Sheets.`))return;
+  await post("records",{type:"interview",op:"delete",row:v.row,expect:{savedAt:v.h[0],candidate:v.h[1]}});
+  await refreshIv();renderAdmin();amsg("Interview deleted.","ok")}
+async function refreshIv(){const iv=await api("interviews");hist=iv.rows;hn=iv.rowNums||[];build();fillFilters();renderAll()}
+
+/* --- Questions --- */
+const newQ=()=>{const l=adm.bank[adm.bank.length-1]||{};return{id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),group:l.group||"common",section:l.section||"",qid:"",text:"",max:settings.scoring.max,active:true}};
+async function admQ(){
+  if(!adm.tabPos){try{adm.tabPos=(await api("questions")).positions||[]}catch(e){adm.tabPos=[]}}
+  const names=[...new Set([...allPos(),...Object.keys(adm.list),...adm.tabPos,...adm.extra])].sort();
+  pane().innerHTML=`<div class="c"><div class="r"><div><label>Position</label><select id="qpos"><option value="">Select position</option>${names.map(n=>`<option value="${esc(n)}"${n===adm.pos?" selected":""}>${esc(n)}${adm.list[n]?` (${adm.list[n]} saved)`:""}</option>`).join("")}</select></div>
+  <div><label>Or add a new position</label><div class="bar" style="justify-content:flex-start;flex-wrap:nowrap"><input id="qnew" placeholder="New position name"><button data-a="qnewpos">Add</button></div></div></div></div><div id="qed"></div>`;
+  if(adm.pos)await loadBank()}
+async function loadBank(){const r=await apiA("bank?position="+encodeURIComponent(adm.pos));adm.bank=r.rows;adm.src=r.rows.length?"bank":"tab";renderQEd()}
+function renderQEd(){
+  const names=[...new Set([...allPos(),...Object.keys(adm.list),...adm.extra])].filter(n=>n!==adm.pos).sort();
+  $("qed").innerHTML=`<div class="c"><div class="bar"><div><b>${esc(adm.pos)}</b><div class="mu">${adm.src==="bank"?"Using the questions saved here.":"Nothing saved here yet, so interviews read the sheet tab. Load it to edit it, or build your own list."}</div></div>
+  <div><button data-a="qimport">Load from sheet tab</button> <button class="p" data-a="qsave">Save questions</button></div></div>
+  <div class="bar" style="justify-content:flex-start;margin-top:8px"><select id="qcopyfrom" style="max-width:240px"><option value="">Copy from another position…</option>${names.map(n=>`<option>${esc(n)}</option>`).join("")}</select><button data-a="qcopy">Copy</button></div></div>
+  <div class="c sx"><table><tr><th>#</th><th>Group</th><th>Section</th><th>QID</th><th>Question</th><th>Max</th><th>On</th><th></th></tr>${adm.bank.map((q,i)=>`<tr><td class="mu">${i+1}</td><td><select data-bi="${i}" data-f="group" style="width:auto"><option value="common"${q.group==="common"?" selected":""}>Common</option><option value="position"${q.group==="position"?" selected":""}>Position</option></select></td><td><input data-bi="${i}" data-f="section" value="${esc(q.section)}" style="min-width:140px"></td><td><input data-bi="${i}" data-f="qid" value="${esc(q.qid)}" style="width:64px"></td><td><textarea data-bi="${i}" data-f="text" rows="2" style="min-width:260px">${esc(q.text)}</textarea></td><td><input type="number" min="1" max="100" data-bi="${i}" data-f="max" value="${q.max}" style="width:62px"></td><td><input type="checkbox" data-bi="${i}" data-f="active"${q.active!==false?" checked":""} style="width:auto"></td><td style="white-space:nowrap"><button data-a="qup" data-i="${i}">↑</button> <button data-a="qdown" data-i="${i}">↓</button> <button data-a="qdel" data-i="${i}">✕</button></td></tr>`).join("")}</table>
+  <div class="bar" style="margin-top:10px"><button data-a="qadd">Add question</button><button data-a="qclear">Remove saved list (use sheet tab again)</button></div>
+  <div class="mu" style="margin-top:8px">“Common” questions are counted in the Common (A–D) result, “Position” questions in the Position-wise result. Un-ticking “On” hides a question without deleting it. Changing a question’s text affects how old interviews are shown.</div></div>`}
+async function qAction(a,i,b){
+  if(a==="qnewpos"){const n=$("qnew").value.trim();if(!n)return;if(!adm.extra.includes(n))adm.extra.push(n);adm.pos=n;adm.bank=[];adm.src="tab";await admQ();adm.bank=[newQ()];renderQEd();return}
+  if(a==="qadd"){adm.bank.push(newQ());renderQEd();return}
+  if(a==="qup"||a==="qdown"){move(adm.bank,i,a==="qup"?-1:1);renderQEd();return}
+  if(a==="qdel"){adm.bank.splice(i,1);renderQEd();return}
+  if(a==="qimport"){const r=await apiA("bank?position="+encodeURIComponent(adm.pos)+"&import=1");if(r.error){amsg(r.error,"bad");return}adm.bank=r.rows;renderQEd();amsg(`Loaded ${r.rows.length} questions from tab “${r.tab}”. Edit them, then press Save questions.`,"ok");return}
+  if(a==="qcopy"){const n=$("qcopyfrom").value;if(!n)return;const r=await api("questions?position="+encodeURIComponent(n));adm.bank=(r.questions||[]).map(q=>({id:q.id,group:q.group,section:q.section,qid:q.qid,text:q.text,max:q.max,active:true}));renderQEd();amsg(`Copied ${adm.bank.length} questions from ${n}. Press Save questions to keep them.`,"ok");return}
+  if(a==="qsave"){const items=adm.bank.filter(q=>String(q.text||"").trim());
+    const r=await post("bank",{position:adm.pos,rows:items});QC={};adm.list=(await apiA("bank")).positions||{};await loadBank();amsg(`Saved ${r.count} questions for ${adm.pos}.`,"ok");return}
+  if(a==="qclear"){if(!confirm(`Remove the saved questions of ${adm.pos}? Interviews will read the sheet tab again.`))return;
+    await post("bank",{position:adm.pos,rows:[]});QC={};adm.list=(await apiA("bank")).positions||{};await loadBank();amsg("Saved list removed.","ok")}}
+
+/* --- Dropdown lists & scoring --- */
+function admLists(){const d=adm.draft,tones=[["ok","Green"],["wa","Amber"],["bad","Red"],["mu","Grey"]];
+  return `<div class="c"><h2>Result decisions</h2><div class="mu">Shown in the result dropdown and as coloured tags. The suggestion picks the first green decision at or above the “Selected” score, the first amber one at or above the “Hold” score, otherwise the first red one.</div>
+  <table>${d.lists.decisions.map((x,i)=>`<tr><td><input data-d="lists.decisions.${i}.name" value="${esc(x.name)}"></td><td><select data-d="lists.decisions.${i}.tone" style="width:auto">${tones.map(([v,l])=>`<option value="${v}"${x.tone===v?" selected":""}>${l}</option>`).join("")}</select></td><td style="white-space:nowrap"><button data-a="dmove" data-p="lists.decisions" data-i="${i}" data-dir="-1">↑</button> <button data-a="dmove" data-p="lists.decisions" data-i="${i}" data-dir="1">↓</button> <button data-a="ddel" data-p="lists.decisions" data-i="${i}">✕</button></td></tr>`).join("")}</table>
+  <button data-a="dadd" data-p="lists.decisions">Add decision</button></div>
+  <div class="c"><h2>Interviewers</h2><div class="mu">One name per line. They appear as suggestions in the Interviewer field (typing a new name still works).</div><textarea data-lines="1" rows="4">${esc(d.lists.interviewers.join("\n"))}</textarea></div>
+  <div class="c"><h2>Scoring</h2><div class="r"><div><label>Highest mark per question (1–10)</label><input type="number" min="1" max="10" data-d="scoring.max" value="${d.scoring.max}"></div><div></div>
+  <div><label>“Selected” at or above (overall asked result %)</label><input type="number" min="0" max="100" data-d="scoring.selectAt" value="${d.scoring.selectAt}"></div><div><label>“Hold / trial” at or above (%)</label><input type="number" min="0" max="100" data-d="scoring.holdAt" value="${d.scoring.holdAt}"></div></div>
+  <h3 style="margin-top:12px">Mark labels (shown when hovering a mark button)</h3><div class="r">${Array.from({length:d.scoring.max+1},(_,n)=>`<div><label>${n===0?"0 (asked, not answered)":n}</label><input data-d="scoring.labels.${n}" value="${esc(d.scoring.labels[n]||"")}"></div>`).join("")}</div>
+  <div class="mu" style="margin-top:6px">Questions saved in the Question Bank keep their own maximum. The highest mark above applies to questions read from sheet tabs and to new ones.</div></div>
+  ${saveBar()}`}
+const saveBar=()=>`<div class="bar"><span class="mu">Changes apply after saving.</span><div><button data-a="drevert">Discard changes</button> <button class="p" data-a="dsave">Save settings</button></div></div>`;
+
+/* --- Design & fields --- */
+function admDesign(){const d=adm.draft,t=d.theme,hs=H.filter(Boolean);
+  const sel=(k,l)=>`<div><label>${l}</label><select data-d="columns.${k}"><option value="">Auto-detect</option>${hs.map(h=>`<option${d.columns[k]===h?" selected":""}>${esc(h)}</option>`).join("")}</select></div>`;
+  return `<div class="c"><h2>Look and feel</h2><div class="r"><div><label>Portal title</label><input data-d="theme.title" value="${esc(t.title)}"></div><div><label>Subtitle</label><input data-d="theme.subtitle" value="${esc(t.subtitle)}"></div>
+  <div><label>Accent colour</label><input type="color" data-d="theme.accent" value="${esc(t.accent)}" style="height:40px;padding:2px"></div><div><label>Mode</label><select data-d="theme.mode">${[["auto","Follow device"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<option value="${v}"${t.mode===v?" selected":""}>${l}</option>`).join("")}</select></div>
+  <div><label>Corner roundness: ${t.radius}px</label><input type="range" min="0" max="20" data-d="theme.radius" value="${t.radius}"></div><div><label>Text size: ${t.fontSize}px</label><input type="range" min="12" max="20" data-d="theme.fontSize" value="${t.fontSize}"></div></div></div>
+  <div class="c"><h2>Which form columns are which</h2><div class="mu">Only change these if the automatic detection picks the wrong column.</div><div class="r">${sel("name","Candidate name")}${sel("pos","Position applied for")}${sel("ts","Application date and time")}${sel("phone","Phone number")}</div></div>
+  <div class="c sx"><h2>Candidate detail fields</h2><div class="mu">Choose which form answers are shown on candidate pages, rename them, and set their order.</div>
+  <table><tr><th>Show</th><th>Form column</th><th>Label shown</th><th></th></tr>${d.fields.items.map((x,i)=>`<tr><td><input type="checkbox" data-d="fields.items.${i}.show"${x.show?" checked":""} style="width:auto"></td><td class="mu">${esc(x.h)}</td><td><input data-d="fields.items.${i}.label" value="${esc(x.label)}" placeholder="${esc(x.h)}"></td><td style="white-space:nowrap"><button data-a="dmove" data-p="fields.items" data-i="${i}" data-dir="-1">↑</button> <button data-a="dmove" data-p="fields.items" data-i="${i}" data-dir="1">↓</button></td></tr>`).join("")}</table></div>${saveBar()}`}
+async function saveDraft(){
+  const colsChanged=JSON.stringify(adm.draft.columns)!==JSON.stringify(settings.columns);
+  const r=await post("settings",{settings:adm.draft});settings=clone(DEF);for(const k of Object.keys(DEF))settings[k]={...DEF[k],...(r.settings[k]||{})};QC={};
+  applySettings();if(colsChanged)await load();
+  adm.draft=clone(settings);if(adm.sub==="design")adm.draft.fields.items=fieldItems().map(x=>({h:x.h,label:x.label,show:x.show}));
+  await renderPane();amsg("Settings saved.","ok")}
+function enterSub(s){adm.sub=s;adm.q="";adm.draft=clone(settings);
+  if(s==="design")adm.draft.fields.items=fieldItems().map(x=>({h:x.h,label:x.label,show:x.show}));applyTheme(settings.theme)}
+
+/* --- Admin events --- */
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+  try{
+    if(a==="alogin"){adm.pw=$("apw").value;sessionStorage.setItem("apw",adm.pw);renderAdmin()}
+    else if(a==="sub"){enterSub(b.dataset.s);await renderAdmin()}
+    else if(a==="cadd")candForm(null);else if(a==="cedit")candForm(i);else if(a==="cdel")await delCand(i);else if(a==="csave")await saveCand(b);
+    else if(a==="iedit")await intForm(i);else if(a==="idel")await delInt(i);else if(a==="isave")await saveInt(b);
+    else if(a.startsWith("q"))await qAction(a,i,b);
+    else if(a==="dadd"){adm.draft.lists.decisions.push({name:"",tone:"mu"});await renderPane()}
+    else if(a==="ddel"){const arr=b.dataset.p.split(".").reduce((o,k)=>o[k],adm.draft);arr.splice(i,1);await renderPane()}
+    else if(a==="dmove"){const arr=b.dataset.p.split(".").reduce((o,k)=>o[k],adm.draft);move(arr,i,+b.dataset.dir);await renderPane()}
+    else if(a==="dsave")await saveDraft();
+    else if(a==="drevert"){enterSub(adm.sub);await renderPane();amsg("Changes discarded.")}
+  }catch(err){amsg(err.message,"bad");if(/Admin password/.test(err.message))renderAdmin()}
+});
+document.addEventListener("input",e=>{const el=e.target;
+  if(el.id==="adm-q"){adm.q=el.value;$("adm-list").innerHTML=adm.sub==="cand"?admCandList():admIntList();return}
+  if(el.dataset.bi!==undefined){const q=adm.bank[+el.dataset.bi],f=el.dataset.f;q[f]=el.type==="checkbox"?el.checked:f==="max"?(Number(el.value)||1):el.value;return}
+  if(el.dataset.lines){adm.draft.lists.interviewers=el.value.split("\n").map(x=>x.trim()).filter(Boolean);return}
+  if(el.dataset.d&&adm.draft){setPath(adm.draft,el.dataset.d,el.type==="checkbox"?el.checked:(el.type==="number"||el.type==="range")?Number(el.value):el.value);
+    if(el.dataset.d.startsWith("theme")){applyTheme(adm.draft.theme);const l=el.closest("div")&&el.closest("div").querySelector("label");if(l&&el.type==="range")l.textContent=l.textContent.replace(/\d+px/,el.value+"px")}}});
+document.addEventListener("change",e=>{if(e.target.id==="qpos"){adm.pos=e.target.value;adm.bank=[];if(adm.pos)loadBank().catch(err=>amsg(err.message,"bad"));else $("qed").innerHTML=""}});
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
@@ -300,6 +510,6 @@ $("pos").onchange=fillCand;$("cand").onchange=pick;$("reload").onclick=load;
 $("ivr").value=localStorage.getItem("ivr")||"";$("ivr").onchange=()=>localStorage.setItem("ivr",$("ivr").value);
 $("go").onclick=()=>{sessionStorage.setItem("pw",$("pw").value);start()};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
-function start(){$("login").classList.add("hide");$("app").classList.remove("hide");load()}
+async function start(){$("login").classList.add("hide");$("app").classList.remove("hide");try{await loadSettings()}catch(e){return}load()}
 (async()=>{try{await api("questions");start()}catch(e){if(e.message==="Wrong password"){$("login").classList.remove("hide")}else start()}})();
 </script></body></html>

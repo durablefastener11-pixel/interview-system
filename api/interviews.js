@@ -7,7 +7,8 @@ module.exports = route(async (req, res, s) => {
   if (req.method === 'GET') {
     let v = [];
     try { v = await values(s, RESULTS, 'A1:AA3000'); } catch (e) { /* tab not created yet */ }
-    return res.json({ headers: v[0] || [], rows: v.slice(1) });
+    const keep = v.map((r, i) => ({ r, n: i + 1 })).slice(1).filter((o) => o.r.some((c) => c));
+    return res.json({ headers: v[0] || [], rows: keep.map((o) => o.r), rowNums: keep.map((o) => o.n) });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const b = req.body || {};
